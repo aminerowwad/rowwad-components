@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logo components · Rowwad Developers</title>
-<meta name="description" content="Preview, download, and embed Rowwad’s animated icon and Arabic–English logo.">
+<title>Components · Rowwad Developers</title>
+<meta name="description" content="Preview, download, and embed Rowwad’s animated logos and Web Summit calls to action.">
 <link rel="icon" href="./rowwad-logo/rowwad-logo.svg">
 <script defer src="./rowwad-logo/rowwad-logo.js"></script>
 <script defer src="./rowwad-bilingual/rowwad-bilingual.js"></script>
+<script defer src="./web-summit/web-summit.js"></script>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#fff;--ink:#17161d;--muted:#63616e;--line:#e4e3ea;--surface:#fafafd;--dot:#dedde8;--accent:#7026cf;--hover:#f4effd;color-scheme:light}
@@ -59,6 +60,21 @@ pre span{color:var(--accent)}
 .note{font-size:13px}
 @media(max-width:740px){.grid{grid-template-columns:1fr}.info{padding:16px}.links{gap:14px}.brand span{display:none}.row{padding:7px;gap:4px}.tabs button{padding:8px}.copy{padding:0 8px}.actions{gap:14px}pre{padding:14px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.preview button{display:none}}
+.summit{margin:42px 0;border-top:1px solid var(--line);padding-top:32px}
+.summit .heading,.meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.summit article{margin-top:16px;scroll-margin-top:16px}
+.summit .meta{padding:16px 20px}
+.summit h3{font-size:16px;margin:0;letter-spacing:-.02em;font-weight:620}
+.summit code{color:var(--muted)}
+.summit .sample{background:var(--surface);padding:24px;border-top:1px solid var(--line)}
+.summit #bar .sample{padding-inline:0}
+#restore{margin:auto;color:var(--accent);height:44px}
+[hidden]{display:none!important}
+.summit .tabs{border:1px solid var(--line);border-radius:10px;padding:3px}
+.summit .tabs button{font-size:13px}
+.summit .copy{font-size:13px}
+.summit .links{margin-top:16px}
+@media(max-width:600px){.summit .meta{padding:13px;gap:6px}.summit code{font-size:11px}.summit .sample{padding:16px 10px}.summit .copy{font-size:12px;padding:0 8px}}
 </style>
 </head>
 <body>
@@ -75,8 +91,8 @@ pre span{color:var(--accent)}
 <button class="square" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
 </div></nav></header>
 <main class="wrap">
-<h1>Logo components</h1>
-<p>Two animated SVG logos for the web. Hover to preview or replay the intro.</p>
+<h1>Rowwad components</h1>
+<p>Animated logos and bilingual event components for the web.</p>
 <div class="grid">
   <article>
     <div class="preview">
@@ -110,7 +126,7 @@ pre span{color:var(--accent)}
   </article>
 </div>
 <section aria-label="Integration">
-<h2>Quick start</h2>
+<h2>Logo quick start</h2>
 <p>Paste this into your HTML. No dependencies or build step required.</p>
 <div class="example">
 <div class="row">
@@ -123,6 +139,36 @@ pre span{color:var(--accent)}
 <pre><code id="snippet"></code></pre>
 </div>
 <p class="note">The intro plays once per tab session and respects reduced motion. Set <code>intro="off"</code> to skip it.</p>
+</section>
+<section class="summit" aria-label="Web Summit calls to action">
+  <div class="heading">
+    <h2>Web Summit Qatar 2027</h2>
+    <div class="tabs" role="group" aria-label="Preview language">
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+    </div>
+  </div>
+  <article id="bar">
+    <div class="meta">
+      <div><h3>Announcement bar</h3><code>&lt;rowwad-summit-bar&gt;</code></div>
+      <button class="copy" data-copy="bar">Copy HTML</button>
+    </div>
+    <div class="sample">
+      <rowwad-summit-bar preview lang="en"></rowwad-summit-bar>
+      <button id="restore" hidden>Show announcement again</button>
+    </div>
+  </article>
+  <article id="card">
+    <div class="meta">
+      <div><h3>Footer card</h3><code>&lt;rowwad-summit-card&gt;</code></div>
+      <button class="copy" data-copy="card">Copy HTML</button>
+    </div>
+    <div class="sample"><rowwad-summit-card preview lang="en"></rowwad-summit-card></div>
+  </article>
+  <div class="links">
+    <a id="full" href="./web-summit/">Open demo <svg><use href="#open"/></svg></a>
+    <a href="https://github.com/aminerowwad/rowwad-components/tree/main/web-summit"><svg><use href="#source"/></svg>Source</a>
+  </div>
 </section>
 </main>
 <script>
@@ -156,6 +202,32 @@ copy.onclick=async()=>{
   clearTimeout(reset);
   reset=setTimeout(()=>copy.lastElementChild.textContent='Copy HTML',1800);
 };
+const bar=document.querySelector('rowwad-summit-bar');
+const card=document.querySelector('rowwad-summit-card');
+const restore=document.querySelector('#restore');
+const languages=document.querySelectorAll('[data-lang]');
+bar.addEventListener('summit-dismiss',()=>{restore.hidden=false;restore.focus()});
+restore.onclick=()=>{bar.restore();restore.hidden=true;bar.shadowRoot.querySelector('button').focus()};
+function switchLanguage(lang){
+  for(const button of languages)button.setAttribute('aria-pressed',button.dataset.lang===lang);
+  restore.hidden=true;
+  bar.lang=card.lang=lang;
+  const full=document.querySelector('#full');
+  if(full)full.href='./web-summit/?lang='+lang;
+}
+for(const button of languages)button.onclick=()=>switchLanguage(button.dataset.lang);
+if(new URLSearchParams(location.search).get('lang')==='ar')switchLanguage('ar');
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async()=>{
+    const tag='rowwad-summit-'+button.dataset.copy;
+    const html='<script defer src="https://aminerowwad.github.io/rowwad-components/web-summit/web-summit.js"><\/script>\n<'+tag+' lang="'+bar.lang+'"></'+tag+'>';
+    try{
+      await navigator.clipboard.writeText(html);
+      button.textContent='Copied';
+      setTimeout(()=>button.textContent='Copy HTML',1600);
+    }catch{prompt('Copy component HTML',html)}
+  };
+}
 </script>
 </body>
 </html>

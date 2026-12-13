@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Summit Qatar · Rowwad Developers</title>
+<meta name="description" content="Preview, download, and embed Rowwad’s animated logos and Web Summit calls to action.">
+<link rel="icon" href="../rowwad-logo/rowwad-logo.svg">
+<script defer src="./web-summit.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fff;--ink:#17161d;--muted:#63616e;--line:#e4e3ea;--surface:#fafafd;--dot:#dedde8;--accent:#7026cf;--hover:#f4effd;color-scheme:light}
+:root.dark{--bg:#101015;--ink:#f5f4fb;--muted:#b1adbf;--line:#33313d;--surface:#17161e;--dot:#34313f;--accent:#c59aff;--hover:#2a203d;--rowwad-start:#da91ff;--rowwad-end:#a582ff;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{width:min(1064px,91%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav,.brand,.actions,.row,.links,a,button{display:flex;align-items:center;gap:9px}
+nav,.row{justify-content:space-between}
+nav{height:70px}
+.brand{font-size:19px;letter-spacing:-.7px;font-weight:700}
+.brand span{font-weight:450;font-size:15px;letter-spacing:-.2px;color:var(--muted);border-left:1px solid var(--line);padding-left:15px;margin-left:6px}
+a,button{color:inherit;text-decoration:none;font:550 14px/1.4 system-ui,sans-serif;cursor:pointer;background:none;border:none;padding:0;white-space:nowrap}
+a:hover,button:hover{color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.actions{gap:22px}
+.square,.copy{border:1px solid var(--line);border-radius:8px;height:35px;padding:0 10px;background:var(--bg);justify-content:center}
+.square{width:35px;padding:0}
+button:hover{background:var(--hover)}
+.dark .moon,html:not(.dark) .sun{display:none}
+main{padding:clamp(32px,5vw,60px) 0 64px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.15;letter-spacing:-.048em;font-weight:680}
+p{color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:32px 0 38px}
+article,.example{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+article{min-width:0}
+.preview{height:clamp(210px,21vw,258px);display:grid;place-items:center;position:relative;background:radial-gradient(var(--dot) .85px,transparent 1px) center/18px 18px var(--surface);border-bottom:1px solid var(--line)}
+.preview button{position:absolute;top:14px;right:14px}
+rowwad-logo{width:134px;aspect-ratio:1}
+rowwad-bilingual{width:85%;aspect-ratio:600/83}
+.info{padding:20px 22px}
+h2{font-size:20px;letter-spacing:-.035em;font-weight:640}
+code,pre{font:13px/1.7 ui-monospace,'Cascadia Code',Consolas,monospace}
+.info code{color:var(--muted)}
+.links{margin-top:20px;gap:20px}
+.links a:first-child{color:var(--accent);margin-right:auto}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.links svg{width:15px;height:15px}
+.example{margin-top:15px}
+.row{padding:8px 14px 8px 8px;border-bottom:1px solid var(--line)}
+.row button{font-size:13px}
+.tabs{display:flex;gap:4px}
+.tabs button{padding:8px 13px;border-radius:7px;color:var(--muted)}
+.tabs [aria-pressed=true]{background:var(--hover);color:var(--accent)}
+pre{margin:0;background:var(--surface);padding:19px 22px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span{color:var(--accent)}
+.note{font-size:13px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.info{padding:16px}.links{gap:14px}.brand span{display:none}.row{padding:7px;gap:4px}.tabs button{padding:8px}.copy{padding:0 8px}.actions{gap:14px}pre{padding:14px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.preview button{display:none}}
+.summit{margin:42px 0;border-top:1px solid var(--line);padding-top:32px}
+.summit .heading,.meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.summit article{margin-top:16px;scroll-margin-top:16px}
+.summit .meta{padding:16px 20px}
+.summit h3{font-size:16px;margin:0;letter-spacing:-.02em;font-weight:620}
+.summit code{color:var(--muted)}
+.summit .sample{background:var(--surface);padding:24px;border-top:1px solid var(--line)}
+.summit #bar .sample{padding-inline:0}
+#restore{margin:auto;color:var(--accent);height:44px}
+[hidden]{display:none!important}
+.summit .tabs{border:1px solid var(--line);border-radius:10px;padding:3px}
+.summit .tabs button{font-size:13px}
+.summit .copy{font-size:13px}
+.summit .links{margin-top:16px}
+@media(max-width:600px){.summit .meta{padding:13px;gap:6px}.summit code{font-size:11px}.summit .sample{padding:16px 10px}.summit .copy{font-size:12px;padding:0 8px}}
+.summit{margin-top:24px;padding-top:0;border:0} .summit h1{font-size:clamp(26px,4vw,36px)}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="source" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+</defs></svg>
+<header><nav class="wrap" aria-label="Site">
+<div class="brand"><a href="../">← Components</a></div>
+<div class="actions">
+<a href="https://github.com/aminerowwad/rowwad-components">GitHub <svg aria-hidden="true"><use href="#open"/></svg></a>
+<button class="square" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
+</div></nav></header>
+<main class="wrap">
+<section class="summit" aria-label="Web Summit calls to action">
+  <div class="heading">
+    <h1>Web Summit Qatar 2027</h1>
+    <div class="tabs" role="group" aria-label="Preview language">
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+    </div>
+  </div>
+  <article id="bar">
+    <div class="meta">
+      <div><h3>Announcement bar</h3><code>&lt;rowwad-summit-bar&gt;</code></div>
+      <button class="copy" data-copy="bar">Copy HTML</button>
+    </div>
+    <div class="sample">
+      <rowwad-summit-bar preview lang="en"></rowwad-summit-bar>
+      <button id="restore" hidden>Show announcement again</button>
+    </div>
+  </article>
+  <article id="card">
+    <div class="meta">
+      <div><h3>Footer card</h3><code>&lt;rowwad-summit-card&gt;</code></div>
+      <button class="copy" data-copy="card">Copy HTML</button>
+    </div>
+    <div class="sample"><rowwad-summit-card preview lang="en"></rowwad-summit-card></div>
+  </article>
+  <div class="links">
+    <a href="./web-summit.js" download>Download JS <svg><use href="#download"/></svg></a>
+    <a href="https://github.com/aminerowwad/rowwad-components/tree/main/web-summit"><svg><use href="#source"/></svg>Source</a>
+  </div>
+</section><p class="note">Copy either snippet to use the hosted component. For self-hosting, include the fonts and event artwork from the source folder.</p>
+</main>
+<script>
+const theme=document.querySelector('#theme');
+theme.onclick=()=>theme.setAttribute('aria-pressed',document.documentElement.classList.toggle('dark'));
+const bar=document.querySelector('rowwad-summit-bar');
+const card=document.querySelector('rowwad-summit-card');
+const restore=document.querySelector('#restore');
+const languages=document.querySelectorAll('[data-lang]');
+bar.addEventListener('summit-dismiss',()=>{restore.hidden=false;restore.focus()});
+restore.onclick=()=>{bar.restore();restore.hidden=true;bar.shadowRoot.querySelector('button').focus()};
+function switchLanguage(lang){
+  for(const button of languages)button.setAttribute('aria-pressed',button.dataset.lang===lang);
+  restore.hidden=true;
+  bar.lang=card.lang=lang;
+  const full=document.querySelector('#full');
+  if(full)full.href='./web-summit/?lang='+lang;
+}
+for(const button of languages)button.onclick=()=>switchLanguage(button.dataset.lang);
+if(new URLSearchParams(location.search).get('lang')==='ar')switchLanguage('ar');
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async()=>{
+    const tag='rowwad-summit-'+button.dataset.copy;
+    const html='<script defer src="https://aminerowwad.github.io/rowwad-components/web-summit/web-summit.js"><\/script>\n<'+tag+' lang="'+bar.lang+'"></'+tag+'>';
+    try{
+      await navigator.clipboard.writeText(html);
+      button.textContent='Copied';
+      setTimeout(()=>button.textContent='Copy HTML',1600);
+    }catch{prompt('Copy component HTML',html)}
+  };
+}
+</script>
+</body>
+</html>

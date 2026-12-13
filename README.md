@@ -10,6 +10,8 @@ A collection of web components from Rowwad. Each directory contains a demo that 
 | Atelier reader | [Open the book](https://aminerowwad.github.io/rowwad-components/atelier-reader/) | [Three.js reader](./atelier-reader/reader.js) and [ribbon physics](./atelier-reader/bookmark.js) |
 | Rowwad icon | [View animation](https://aminerowwad.github.io/rowwad-components/rowwad-logo/) | [Component and setup](./rowwad-logo/) |
 | Rowwad bilingual logo | [View animation](https://aminerowwad.github.io/rowwad-components/rowwad-bilingual/) | [Component and setup](./rowwad-bilingual/) |
+| Web Summit announcement bar | [Preview bar](https://aminerowwad.github.io/rowwad-components/web-summit/#bar) | [Component and setup](./web-summit/) |
+| Web Summit footer card | [Preview card](https://aminerowwad.github.io/rowwad-components/web-summit/#card) | [Component and setup](./web-summit/) |
 
 ## Run locally
 
