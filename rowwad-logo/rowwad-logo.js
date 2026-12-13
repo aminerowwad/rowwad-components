@@ -145,7 +145,7 @@ class RowwadLogo extends HTMLElement {
       return light;
     });
     this.trails=['#6021ec','#b334f6','#5733ed','#963bff'].map((color,i)=>{
-      const g=svgNode(svg,'g',{transform:'rotate('+(90*i)+' 100 100)',fill:color});
+      const g=svgNode(svg,'g',{transform:'rotate('+(90*i)+' 100 100)',fill:color,opacity:0});
       return [svgNode(g,'path',{}),svgNode(g,'circle',{r:2.15})];
     });
     this.hit=svgNode(svg,'path',{id:'surface',d:finalPath,fill:'transparent'});
