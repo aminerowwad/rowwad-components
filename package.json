@@ -1,0 +1,9 @@
+{
+  "name": "rowwad-components",
+  "private": true,
+  "scripts": {
+    "build": "esbuild atelier-reader/reader.js --bundle --minify --format=esm --outfile=atelier-reader/reader.min.js"
+  },
+  "dependencies": {"three": "0.187.0"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}

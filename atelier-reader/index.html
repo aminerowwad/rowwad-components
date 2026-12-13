@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piranesi · Susanna Clarke</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061122;color:#ffe6ad;font-family:Georgia,serif}
+main{height:100dvh;position:relative;overflow:hidden;background:linear-gradient(#00051640,#02122522 55%,#010818eb),url(./hall.webp) center/cover}
+main:before{position:absolute;content:"";inset:0;background:#020613;opacity:0;transition:opacity .8s}
+main.reading:before{opacity:.62}
+canvas{position:absolute;inset:0;touch-action:none;cursor:grab;outline:none}
+.zoomed canvas{mask-image:linear-gradient(black calc(100% - 112px),transparent calc(100% - 72px))}
+.zoomed footer{background:linear-gradient(transparent,#020b18cc)}
+canvas:active{cursor:grabbing}
+.reading canvas{cursor:pointer}
+footer{position:absolute;bottom:1.7%;width:100%;text-align:center;pointer-events:none}
+button, a{font:inherit;color:inherit;pointer-events:auto;cursor:pointer;background:transparent;border:none;padding:11px 13px;text-shadow:0 1px 5px #000}
+button:hover,a:hover{color:white}
+button:focus-visible,canvas:focus-visible{outline:2px solid #d6b271;outline-offset:-3px}
+footer button,#loading{font-size:clamp(11px,1vw,15px);letter-spacing:.18em;text-transform:uppercase}
+#open:before,#open:after{content:"";display:inline-block;width:48px;height:1px;margin:0 14px 4px;background:linear-gradient(90deg,transparent,#e9bf69)}
+#open:after{transform:rotate(180deg)}
+#hint{color:#f5e7cb;font-size:clamp(13px,1.12vw,17px);text-shadow:0 1px 4px #000}
+#close{border-inline:1px solid #d7ac5866;margin-inline:1vw;padding-inline:3vw}
+#tools{position:absolute;top:16px;right:16px;background:#050f20b8;border:1px solid #eec67554;border-radius:26px;display:flex}
+#tools button{font-size:21px;width:42px;height:42px;line-height:1}
+#loading{position:absolute;top:48%;width:100%;text-align:center;text-shadow:1px 1px 7px black}
+#source{position:absolute;top:1%;right:1%;font-size:13px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:560px){#hint{display:none}footer{bottom:0}}
+@media(max-width:440px){footer button{font-size:10px;padding:12px 8px}#tools{top:8px;right:8px}}
+</style>
+<main>
+<canvas tabindex="0" aria-label="Piranesi by Susanna Clarke. Drag to rotate, pinch or scroll to zoom. Press Enter to open and use the arrow keys to read."></canvas>
+<div id="loading" role="status">Loading Piranesi…</div>
+<div id="tools" hidden>
+<button id="out" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="in" aria-label="Zoom in">+</button>
+</div>
+<footer hidden>
+<div id="inspect"><button id="open">Open the book</button>
+<div id="hint">Drag to rotate · Scroll or pinch to zoom</div></div>
+<nav hidden><button id="prev">← Back</button><button id="close">Close book</button><button id="next">Next →</button></nav>
+</footer>
+<a id="source" hidden target="_blank" rel="noopener" href="https://womensprize.com/prizes/womens-prize-for-fiction/">Women’s Prize for Fiction ↗</a>
+<div class="sr" id="text" aria-live="polite"></div>
+</main>
+<script type="module" src="./reader.min.js"></script>
+</html>
