@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 200 200" role="img" aria-labelledby="title">
+  <title id="title">Rowwad</title>
+  <defs>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="50" y1="95" x2="150" y2="105">
+      <stop stop-color="#5411ce"/>
+      <stop offset=".5" stop-color="#8221e0"/>
+      <stop offset="1" stop-color="#af32f2"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#violet)" d="
+    M100 4
+    C103.83 40.11 107.51 64.02 121.745 78.255
+    S159.89 96.17 196 100
+    C159.89 103.83 135.98 107.51 121.745 121.745
+    S103.83 159.89 100 196
+    C96.17 159.89 92.49 135.98 78.255 121.745
+    S40.11 103.83 4 100
+    C40.11 96.17 64.02 92.49 78.255 78.255
+    S96.17 40.11 100 4 Z"/>
+</svg>

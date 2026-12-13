@@ -8,10 +8,12 @@ A collection of web components from Rowwad. Each directory contains a demo that 
 | --- | --- | --- |
 | Leather 3D viewer | [Rotate and zoom](https://aminerowwad.github.io/rowwad-components/leather-viewer/) | [HTML and model-viewer](./leather-viewer/) |
 | Atelier reader | [Open the book](https://aminerowwad.github.io/rowwad-components/atelier-reader/) | [Three.js reader](./atelier-reader/reader.js) and [ribbon physics](./atelier-reader/bookmark.js) |
+| Rowwad icon | [View animation](https://aminerowwad.github.io/rowwad-components/rowwad-logo/) | [Component and setup](./rowwad-logo/) |
+| Rowwad bilingual logo | [View animation](https://aminerowwad.github.io/rowwad-components/rowwad-bilingual/) | [Component and setup](./rowwad-bilingual/) |
 
 ## Run locally
 
-Serve the repository root over HTTP with `python -m http.server 8000` and visit [localhost](http://localhost:8000/). The demos load their GLB assets on demand. Use a browser with WebGL 2 enabled.
+Serve the repository root over HTTP with `python -m http.server 8000` and visit [localhost](http://localhost:8000/). The two logo demos run without dependencies. The book demos load their GLB assets on demand. Use a browser with WebGL 2 enabled.
 
 ## Edit the reader
 

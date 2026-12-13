@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 83" width="1200" height="166" role="img" aria-labelledby="name">
+<title id="name">رواد للاستشارات وحلول الأعمال — Rowwad Advisory &amp; Business Solutions</title>
+<defs><linearGradient id="ink"><stop stop-color="#ac18f4"/><stop offset="1" stop-color="#5900d1"/></linearGradient></defs>
+<g font-family="Dubai, Dubai Regular, sans-serif" font-weight="400" stroke="url(#ink)" stroke-linejoin="round" fill="url(#ink)" text-rendering="geometricPrecision">
+  <text x="497.9" y="31.75" direction="rtl" unicode-bidi="embed" stroke-width=".356" xml:lang="ar" font-size="32.34" textLength="495.57" lengthAdjust="spacingAndGlyphs">رواد لـــــلاسـتشـــــــــــــــارات وحلـــــــــــول الأعمـــــــــــــال</text>
+  <text x="8.8" y="74.344" stroke-width=".268" xml:lang="en" font-size="24.317" textLength="493.3" lengthAdjust="spacingAndGlyphs">ROWWAD ADVISORY &amp; BUSINESS SOLUTIONS</text>
+</g>
+<g transform="translate(556 42.5) scale(.346) translate(-100 -100)"><defs>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="50" y1="95" x2="150" y2="105">
+      <stop stop-color="#5411ce"/>
+      <stop offset=".5" stop-color="#8221e0"/>
+      <stop offset="1" stop-color="#af32f2"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#violet)" d="
+    M100 4
+    C103.83 40.11 107.51 64.02 121.745 78.255
+    S159.89 96.17 196 100
+    C159.89 103.83 135.98 107.51 121.745 121.745
+    S103.83 159.89 100 196
+    C96.17 159.89 92.49 135.98 78.255 121.745
+    S40.11 103.83 4 100
+    C40.11 96.17 64.02 92.49 78.255 78.255
+    S96.17 40.11 100 4 Z"/>
+</g></svg>
